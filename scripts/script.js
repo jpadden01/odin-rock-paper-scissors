@@ -20,3 +20,63 @@ function getHumanChoice() {
     let choice = prompt("Rock, paper, or scissors")
     return choice.toLowerCase().trim()
 }
+
+function playRound(humanChoice, computerChoice) {
+    let winner;
+
+    switch (humanChoice) {
+        case "rock":
+            switch (computerChoice) {
+                case "rock":
+                    winner = "draw";
+                    break;
+                case "paper":
+                    winner = "computer";
+                    break;
+                case "scissors":
+                    winner = "player";
+                    break;
+            }
+            break;
+        case "paper":
+            switch (computerChoice) {
+                case "rock":
+                    winner = "player";
+                    break;
+                case "paper":
+                    winner = "draw";
+                    break;
+                case "scissors":
+                    winner = "computer";
+                    break;
+            }
+            break;
+        case "scissors":
+            switch (computerChoice) {
+                case "rock":
+                    winner = "computer";
+                    break;
+                case "paper":
+                    winner = "player";
+                    break;
+                case "scissors":
+                    winner = "draw";
+                    break;
+            }
+            break;
+    }
+
+    switch (winner) {
+        case "player":
+            humanScore += 1;
+            console.log(`You win! ${humanChoice} beats ${computerChoice}`);
+            break;
+        case "computer":
+            compputerScore += 1;
+            console.log(`You lose... ${computerChoice} beats ${humanChoice}`);
+            break;
+        case "draw":
+            console.log(`Draw.`)
+            break;
+    }
+}
