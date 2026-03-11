@@ -1,5 +1,5 @@
 let humanScore = 0;
-let compputerScore = 0;
+let computerScore = 0;
 
 function getComputerChoice() {
     let choice = Math.floor(Math.random() * 3);
@@ -72,7 +72,7 @@ function playRound(humanChoice, computerChoice) {
             console.log(`You win! ${humanChoice} beats ${computerChoice}`);
             break;
         case "computer":
-            compputerScore += 1;
+            computerScore += 1;
             console.log(`You lose... ${computerChoice} beats ${humanChoice}`);
             break;
         case "draw":
