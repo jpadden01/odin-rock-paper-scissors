@@ -12,3 +12,8 @@ function getComputerChoice() {
             break;
     }
 }
+
+function getHumanChoice() {
+    let choice = prompt("Rock, paper, or scissors")
+    return choice.toLowerCase().trim()
+}
