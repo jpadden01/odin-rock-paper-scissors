@@ -2,20 +2,20 @@ function getComputerChoice() {
     let choice = Math.floor(Math.random() * 3);
     switch (choice) {
         case 0:
-            return "rock"
+            return "rock";
             break;
         case 1:
-            return "paper"
+            return "paper";
             break;
         case 2:
-            return "scissors"
+            return "scissors";
             break;
     }
 }
 
 function getHumanChoice() {
-    let choice = prompt("Rock, paper, or scissors")
-    return choice.toLowerCase().trim()
+    let choice = prompt("Rock, paper, or scissors");
+    return choice.toLowerCase().trim();
 }
 
 function playGame() {
