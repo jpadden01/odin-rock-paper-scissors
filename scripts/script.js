@@ -1,3 +1,6 @@
+let humanScore = 0;
+let compputerScore = 0;
+
 function getComputerChoice() {
     let choice = Math.floor(Math.random() * 3);
     switch (choice) {
