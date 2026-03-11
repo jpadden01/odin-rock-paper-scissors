@@ -90,6 +90,14 @@ function playGame() {
         computerChoice = getComputerChoice();
         playRound(humanChoice, computerChoice);
     }
+
+    if (humanScore > computerScore) {
+        console.log(`Congrats! You win ${humanScore} - ${computerScore}`);
+    } else if (humanScore < computerScore) {
+        console.log(`Too bad... You lose ${computerScore} - ${humanScore}`);
+    } else {
+        console.log(`Draw. The score was ${humanScore} - ${computerScore}`);
+    }
 }
 
 playGame();
