@@ -26,63 +26,45 @@ function playGame() {
     let computerChoice;
 
     function playRound(humanChoice, computerChoice) {
-        let winner;
-
-        switch (humanChoice) {
-            case "rock":
-                switch (computerChoice) {
-                    case "rock":
-                        winner = "draw";
-                        break;
-                    case "paper":
-                        winner = "computer";
-                        break;
-                    case "scissors":
-                        winner = "player";
-                        break;
-                }
-                break;
-            case "paper":
-                switch (computerChoice) {
-                    case "rock":
-                        winner = "player";
-                        break;
-                    case "paper":
-                        winner = "draw";
-                        break;
-                    case "scissors":
-                        winner = "computer";
-                        break;
-                }
-                break;
-            case "scissors":
-                switch (computerChoice) {
-                    case "rock":
-                        winner = "computer";
-                        break;
-                    case "paper":
-                        winner = "player";
-                        break;
-                    case "scissors":
-                        winner = "draw";
-                        break;
-                }
-                break;
+        if (humanChoice === computerChoice) {
+            draw();
+        } else {
+            switch (humanChoice) {
+                case "rock":
+                    if (computerChoice === "paper") {
+                        computerWins(humanChoice, computerChoice);
+                    } else {
+                        humanWins(humanChoice, computerChoice);
+                    }
+                    break;
+                case "paper":
+                    if (computerChoice === "scissors") {
+                        computerWins(humanChoice, computerChoice);
+                    } else {
+                        humanWins(humanChoice, computerChoice);
+                    }
+                    break;
+                case "scissors":
+                    if (computerChoice === "rock") {
+                        computerWins(humanChoice, computerChoice);
+                    } else {
+                        humanWins(humanChoice, computerChoice);
+                    }
+                    break;
+            }
         }
+    }
 
-        switch (winner) {
-            case "player":
-                humanScore += 1;
-                console.log(`You win! ${humanChoice} beats ${computerChoice}`);
-                break;
-            case "computer":
-                computerScore += 1;
-                console.log(`You lose... ${computerChoice} beats ${humanChoice}`);
-                break;
-            case "draw":
-                console.log(`Draw.`)
-                break;
-        }
+    function humanWins(humanChoice, computerChoice) {
+        humanScore += 1;
+        console.log(`You win! ${humanChoice} beats ${computerChoice}`);
+    }
+    function computerWins(humanChoice, computerChoice) {
+        computerScore += 1;
+        console.log(`You lose... ${computerChoice} beats ${humanChoice}`);
+    }
+    function draw() {
+        console.log('Draw.');
     }
     
     for (let i = 0; i < 5; i++) {
