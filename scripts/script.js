@@ -66,6 +66,20 @@ function playGame() {
     function draw() {
         console.log('Draw.');
     }
+
+    let game = document.querySelector("#game");
+
+    let rockBtn =document.createElement("button");
+    let paperBtn =document.createElement("button");
+    let scissorsBtn =document.createElement("button");
+
+    rockBtn.textContent = "Rock";
+    paperBtn.textContent = "Paper";
+    scissorsBtn.textContent = "Scissors";
+
+    game.appendChild(rockBtn);
+    game.appendChild(paperBtn);
+    game.appendChild(scissorsBtn);
     
     /* for (let i = 0; i < 5; i++) {
         humanChoice = getHumanChoice();
