@@ -80,6 +80,16 @@ function playGame() {
     game.appendChild(rockBtn);
     game.appendChild(paperBtn);
     game.appendChild(scissorsBtn);
+
+    rockBtn.addEventListener("click", () => {
+        playRound("rock", getComputerChoice())
+    });
+    paperBtn.addEventListener("click", () => {
+        playRound("paper", getComputerChoice())
+    });
+    scissorsBtn.addEventListener("click", () => {
+        playRound("scissors", getComputerChoice())
+    });
     
     /* for (let i = 0; i < 5; i++) {
         humanChoice = getHumanChoice();
