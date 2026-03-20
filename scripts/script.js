@@ -67,11 +67,11 @@ function playGame() {
         console.log('Draw.');
     }
     
-    for (let i = 0; i < 5; i++) {
+    /* for (let i = 0; i < 5; i++) {
         humanChoice = getHumanChoice();
         computerChoice = getComputerChoice();
         playRound(humanChoice, computerChoice);
-    }
+    } */
 
     if (humanScore > computerScore) {
         console.log(`Congrats! You win ${humanScore} - ${computerScore}`);
