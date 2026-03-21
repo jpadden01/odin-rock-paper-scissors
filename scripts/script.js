@@ -10,6 +10,10 @@ function playbuttons() {
     let computerScore = 0;
 
     function playRound(humanChoice, computerChoice) {
+        if (humanScore >= 5 || computerScore >= 5) {
+            return;
+        }
+        
         if (humanChoice === computerChoice) {
             draw();
         } else {
