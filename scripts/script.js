@@ -94,6 +94,11 @@ function playbuttons() {
         } else {
             winner.textContent = "Too bad... You lose";
         }
+
+        let playBtn = document.createElement("button");
+        outcome.appendChild(playBtn);
+        playBtn.textContent = "Play Again";
+        playBtn.addEventListener("click", playbuttons);
     }
 }
 
