@@ -70,15 +70,15 @@ function playbuttons() {
     }
 
     let buttons = document.querySelector(".buttons");
-    let rockBtn = document.createElement("button");
-    let paperBtn = document.createElement("button");
-    let scissorsBtn = document.createElement("button");
-    rockBtn.textContent = "Rock";
-    paperBtn.textContent = "Paper";
-    scissorsBtn.textContent = "Scissors";
-    buttons.appendChild(rockBtn);
-    buttons.appendChild(paperBtn);
-    buttons.appendChild(scissorsBtn);
+    let choices = ["rock", "paper", "scissors"]
+    for (let i = 0; i < choices.length; i++) {
+        let btn = document.createElement("button");
+        buttons.appendChild(btn);
+        btn.textContent = choices[i];
+        btn.addEventListener("click", () => {
+            playRound(choices[i], getComputerChoice());
+        })
+    }
 
     let humanScoreSpan = document.querySelector(".score-human");
     let computerScoreSpan = document.querySelector(".score-computer");
