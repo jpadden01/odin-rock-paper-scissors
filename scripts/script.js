@@ -17,6 +17,9 @@ function playbuttons() {
 
     function makeButtons() {
         let buttons = document.querySelector(".buttons");
+        while (buttons.firstChild) {
+            buttons.removeChild(buttons.lastChild);
+        }
         for (let i = 0; i < CHOICES.length; i++) {
             let btn = document.createElement("button");
             buttons.appendChild(btn);
@@ -98,7 +101,12 @@ function playbuttons() {
         let playBtn = document.createElement("button");
         outcome.appendChild(playBtn);
         playBtn.textContent = "Play Again";
-        playBtn.addEventListener("click", playbuttons);
+        playBtn.addEventListener("click", () => {
+            outcome.textContent = "";
+            winner.remove();
+            playBtn.remove();
+            playbuttons();
+        });
     }
 }
 
