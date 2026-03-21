@@ -18,7 +18,7 @@ function getHumanChoice() {
     return choice.toLowerCase().trim();
 }
 
-function playGame() {
+function playbuttons() {
     let humanScore = 0;
     let computerScore = 0;
 
@@ -67,7 +67,7 @@ function playGame() {
         console.log('Draw.');
     }
 
-    let game = document.querySelector("#game");
+    let buttons = document.querySelector("#buttons");
 
     let rockBtn =document.createElement("button");
     let paperBtn =document.createElement("button");
@@ -77,9 +77,9 @@ function playGame() {
     paperBtn.textContent = "Paper";
     scissorsBtn.textContent = "Scissors";
 
-    game.appendChild(rockBtn);
-    game.appendChild(paperBtn);
-    game.appendChild(scissorsBtn);
+    buttons.appendChild(rockBtn);
+    buttons.appendChild(paperBtn);
+    buttons.appendChild(scissorsBtn);
 
     rockBtn.addEventListener("click", () => {
         playRound("rock", getComputerChoice())
@@ -106,4 +106,4 @@ function playGame() {
     }
 }
 
-playGame();
+playbuttons();
