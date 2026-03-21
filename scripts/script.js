@@ -55,6 +55,11 @@ function playbuttons() {
         }
         humanScoreSpan.textContent = `You: ${humanScore}`;
         computerScoreSpan.textContent = `Computer: ${computerScore}`;
+        if (humanScore == 5) {
+            outcome.textContent = "Congrats! You win!";
+        } else if (computerScore == 5) {
+            outcome.textContent = "Too bad... You lose";
+        }
     }
 
     function humanWins(humanChoice, computerChoice) {
