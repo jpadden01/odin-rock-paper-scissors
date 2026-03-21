@@ -3,22 +3,16 @@ function getComputerChoice() {
     switch (choice) {
         case 0:
             return "rock";
-            break;
         case 1:
             return "paper";
-            break;
         case 2:
             return "scissors";
-            break;
     }
 }
 
 function playbuttons() {
     let humanScore = 0;
     let computerScore = 0;
-
-    let humanChoice;
-    let computerChoice;
 
     function playRound(humanChoice, computerChoice) {
         if (humanChoice === computerChoice) {
@@ -86,16 +80,6 @@ function playbuttons() {
     computerScoreSpan.textContent = `Computer: ${computerScore}`;
 
     let outcome = document.querySelector(".outcome-text");
-
-    rockBtn.addEventListener("click", () => {
-        playRound("rock", getComputerChoice())
-    });
-    paperBtn.addEventListener("click", () => {
-        playRound("paper", getComputerChoice())
-    });
-    scissorsBtn.addEventListener("click", () => {
-        playRound("scissors", getComputerChoice())
-    });
 }
 
 playbuttons();
