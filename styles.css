@@ -45,6 +45,16 @@ button {
     text-transform: uppercase;
 }
 
+.results {
+    border: 1px solid black;
+    padding: 8px;
+
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    background-color: white;
+}
 .score {
     display: flex;
     justify-content: space-between;
@@ -54,4 +64,16 @@ button {
 }
 .score-computer {
     color: darkred;
+}
+.outcome {
+    margin: 5px 0;
+    border: 1px solid black;
+    padding: 5px;
+
+    flex: 1;
+
+    background-color: lightgray;
+}
+.play-again {
+    margin: 5px 0;
 }

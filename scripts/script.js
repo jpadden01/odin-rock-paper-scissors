@@ -87,6 +87,7 @@ function playGame() {
 
         let playBtn = document.createElement("button");
         outcome.appendChild(playBtn);
+        playBtn.classList.add("play-again")
         playBtn.textContent = "Play Again";
         playBtn.addEventListener("click", () => {
             outcome.textContent = "";
