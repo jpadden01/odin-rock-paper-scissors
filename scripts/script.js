@@ -1,13 +1,8 @@
+const CHOICES = ["rock", "paper", "scissors"]
+
 function getComputerChoice() {
     let choice = Math.floor(Math.random() * 3);
-    switch (choice) {
-        case 0:
-            return "rock";
-        case 1:
-            return "paper";
-        case 2:
-            return "scissors";
-    }
+    return CHOICES[choice];
 }
 
 function playbuttons() {
@@ -64,13 +59,12 @@ function playbuttons() {
     }
 
     let buttons = document.querySelector(".buttons");
-    let choices = ["rock", "paper", "scissors"]
-    for (let i = 0; i < choices.length; i++) {
+    for (let i = 0; i < CHOICES.length; i++) {
         let btn = document.createElement("button");
         buttons.appendChild(btn);
-        btn.textContent = choices[i];
+        btn.textContent = CHOICES[i];
         btn.addEventListener("click", () => {
-            playRound(choices[i], getComputerChoice());
+            playRound(CHOICES[i], getComputerChoice());
         })
     }
 
