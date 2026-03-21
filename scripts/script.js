@@ -5,7 +5,7 @@ function getComputerChoice() {
     return CHOICES[choice];
 }
 
-function playbuttons() {
+function playGame() {
     let humanScore = 0;
     let computerScore = 0;
     let humanScoreSpan = document.querySelector(".score-human");
@@ -105,9 +105,9 @@ function playbuttons() {
             outcome.textContent = "";
             winner.remove();
             playBtn.remove();
-            playbuttons();
+            playGame();
         });
     }
 }
 
-playbuttons();
+playGame();
