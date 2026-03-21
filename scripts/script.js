@@ -53,6 +53,8 @@ function playbuttons() {
                     break;
             }
         }
+        humanScoreSpan.textContent = `You: ${humanScore}`;
+        computerScoreSpan.textContent = `Computer: ${computerScore}`;
     }
 
     function humanWins(humanChoice, computerChoice) {
@@ -68,18 +70,20 @@ function playbuttons() {
     }
 
     let buttons = document.querySelector("#buttons");
-
     let rockBtn =document.createElement("button");
     let paperBtn =document.createElement("button");
     let scissorsBtn =document.createElement("button");
-
     rockBtn.textContent = "Rock";
     paperBtn.textContent = "Paper";
     scissorsBtn.textContent = "Scissors";
-
     buttons.appendChild(rockBtn);
     buttons.appendChild(paperBtn);
     buttons.appendChild(scissorsBtn);
+
+    let humanScoreSpan = document.querySelector("#score-human");
+    let computerScoreSpan = document.querySelector("#score-computer");
+    humanScoreSpan.textContent = `You: ${humanScore}`;
+    computerScoreSpan.textContent = `Computer: ${computerScore}`;
 
     rockBtn.addEventListener("click", () => {
         playRound("rock", getComputerChoice())
