@@ -54,26 +54,11 @@ function playGame() {
         }
         switch (humanChoice) {
             case "rock":
-                if (computerChoice === "paper") {
-                    return "computer";
-                } else {
-                    return "human";
-                }
-                break;
+                return (computerChoice === "paper")? "computer" : "human";
             case "paper":
-                if (computerChoice === "scissors") {
-                    return "computer";
-                } else {
-                    return "human";
-                }
-                break;
+                return (computerChoice === "scissors")? "computer" : "human";
             case "scissors":
-                if (computerChoice === "rock") {
-                    return "computer";
-                } else {
-                    return "human";
-                }
-                break;
+                return (computerChoice === "rock")? "computer" : "human";
             }
     }
     function playRound(humanChoice, computerChoice) {
