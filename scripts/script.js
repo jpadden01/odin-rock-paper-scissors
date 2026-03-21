@@ -59,14 +59,14 @@ function playbuttons() {
 
     function humanWins(humanChoice, computerChoice) {
         humanScore += 1;
-        console.log(`You win! ${humanChoice} beats ${computerChoice}`);
+        outcome.textContent = `You win! ${humanChoice} beats ${computerChoice}`;
     }
     function computerWins(humanChoice, computerChoice) {
         computerScore += 1;
-        console.log(`You lose... ${computerChoice} beats ${humanChoice}`);
+        outcome.textContent = `You lose... ${computerChoice} beats ${humanChoice}`;
     }
     function draw() {
-        console.log('Draw.');
+        outcome.textContent = 'Draw.';
     }
 
     let buttons = document.querySelector("#buttons");
@@ -84,6 +84,8 @@ function playbuttons() {
     let computerScoreSpan = document.querySelector("#score-computer");
     humanScoreSpan.textContent = `You: ${humanScore}`;
     computerScoreSpan.textContent = `Computer: ${computerScore}`;
+
+    let outcome = document.querySelector("#outcome");
 
     rockBtn.addEventListener("click", () => {
         playRound("rock", getComputerChoice())
