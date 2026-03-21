@@ -48,42 +48,44 @@ function playGame() {
                 break;
         }
     }
+    function getRoundWinner(humanChoice, computerChoice) {
+        if (humanChoice === computerChoice) {
+            return "draw";
+        }
+        switch (humanChoice) {
+            case "rock":
+                if (computerChoice === "paper") {
+                    return "computer";
+                } else {
+                    return "human";
+                }
+                break;
+            case "paper":
+                if (computerChoice === "scissors") {
+                    return "computer";
+                } else {
+                    return "human";
+                }
+                break;
+            case "scissors":
+                if (computerChoice === "rock") {
+                    return "computer";
+                } else {
+                    return "human";
+                }
+                break;
+            }
+    }
     function playRound(humanChoice, computerChoice) {
         if (humanScore == 5 || computerScore == 5) {
             return;
         }
+
+        let roundWinner = getRoundWinner(humanChoice, computerChoice);
         
-        let winner;
-        if (humanChoice === computerChoice) {
-            winner = "draw";
-        } else {
-            switch (humanChoice) {
-                case "rock":
-                    if (computerChoice === "paper") {
-                        winner = "computer";
-                    } else {
-                        winner = "human";
-                    }
-                    break;
-                case "paper":
-                    if (computerChoice === "scissors") {
-                        winner = "computer";
-                    } else {
-                        winner = "human";
-                    }
-                    break;
-                case "scissors":
-                    if (computerChoice === "rock") {
-                        winner = "computer";
-                    } else {
-                        winner = "human";
-                    }
-                    break;
-            }
-        }
-        
-        updateScore(humanChoice, computerChoice, winner);
+        updateScore(humanChoice, computerChoice, roundWinner);
         displayScore();
+
         if (humanScore == 5 || computerScore == 5) {
             finishGame();
         }
