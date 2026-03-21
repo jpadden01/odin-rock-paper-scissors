@@ -8,76 +8,93 @@ function getComputerChoice() {
 function playbuttons() {
     let humanScore = 0;
     let computerScore = 0;
+    let humanScoreSpan = document.querySelector(".score-human");
+    let computerScoreSpan = document.querySelector(".score-computer");
+    let outcome = document.querySelector(".outcome-text");
 
+    makeButtons();
+    displayScore();
+
+    function makeButtons() {
+        let buttons = document.querySelector(".buttons");
+        for (let i = 0; i < CHOICES.length; i++) {
+            let btn = document.createElement("button");
+            buttons.appendChild(btn);
+            btn.textContent = CHOICES[i];
+            btn.addEventListener("click", () => {
+                playRound(CHOICES[i], getComputerChoice());
+            })
+        }
+    }
+    function displayScore() {
+        humanScoreSpan.textContent = `You: ${humanScore}`;
+        computerScoreSpan.textContent = `Computer: ${computerScore}`;
+    }
+    function updateScore(humanChoice, computerChoice, winner="draw") {
+        switch (winner) {
+            case "human":
+                humanScore += 1;
+                outcome.textContent = `You win! ${humanChoice} beats ${computerChoice}`;
+                break;
+            case "computer":
+                computerScore += 1;
+                outcome.textContent = `You lose... ${computerChoice} beats ${humanChoice}`;
+                break;
+            case "draw":
+                outcome.textContent = `Draw.`;
+                break;
+        }
+    }
     function playRound(humanChoice, computerChoice) {
-        if (humanScore >= 5 || computerScore >= 5) {
+        if (humanScore == 5 || computerScore == 5) {
             return;
         }
         
+        let winner;
         if (humanChoice === computerChoice) {
-            draw();
+            winner = "draw";
         } else {
             switch (humanChoice) {
                 case "rock":
                     if (computerChoice === "paper") {
-                        computerWins(humanChoice, computerChoice);
+                        winner = "computer";
                     } else {
-                        humanWins(humanChoice, computerChoice);
+                        winner = "human";
                     }
                     break;
                 case "paper":
                     if (computerChoice === "scissors") {
-                        computerWins(humanChoice, computerChoice);
+                        winner = "computer";
                     } else {
-                        humanWins(humanChoice, computerChoice);
+                        winner = "human";
                     }
                     break;
                 case "scissors":
                     if (computerChoice === "rock") {
-                        computerWins(humanChoice, computerChoice);
+                        winner = "computer";
                     } else {
-                        humanWins(humanChoice, computerChoice);
+                        winner = "human";
                     }
                     break;
             }
         }
-        humanScoreSpan.textContent = `You: ${humanScore}`;
-        computerScoreSpan.textContent = `Computer: ${computerScore}`;
-        if (humanScore == 5) {
-            outcome.textContent = "Congrats! You win!";
-        } else if (computerScore == 5) {
-            outcome.textContent = "Too bad... You lose";
+        
+        updateScore(humanChoice, computerChoice, winner);
+        displayScore();
+        if (humanScore == 5 || computerScore == 5) {
+            finishGame();
         }
     }
 
-    function humanWins(humanChoice, computerChoice) {
-        humanScore += 1;
-        outcome.textContent = `You win! ${humanChoice} beats ${computerChoice}`;
+    function finishGame() {
+        let winner = document.createElement("div");
+        outcome.appendChild(winner)
+        if (humanScore > computerScore) {
+            winner.textContent = "Congrats! You win!";
+        } else {
+            winner.textContent = "Too bad... You lose";
+        }
     }
-    function computerWins(humanChoice, computerChoice) {
-        computerScore += 1;
-        outcome.textContent = `You lose... ${computerChoice} beats ${humanChoice}`;
-    }
-    function draw() {
-        outcome.textContent = 'Draw.';
-    }
-
-    let buttons = document.querySelector(".buttons");
-    for (let i = 0; i < CHOICES.length; i++) {
-        let btn = document.createElement("button");
-        buttons.appendChild(btn);
-        btn.textContent = CHOICES[i];
-        btn.addEventListener("click", () => {
-            playRound(CHOICES[i], getComputerChoice());
-        })
-    }
-
-    let humanScoreSpan = document.querySelector(".score-human");
-    let computerScoreSpan = document.querySelector(".score-computer");
-    humanScoreSpan.textContent = `You: ${humanScore}`;
-    computerScoreSpan.textContent = `Computer: ${computerScore}`;
-
-    let outcome = document.querySelector(".outcome-text");
 }
 
 playbuttons();
