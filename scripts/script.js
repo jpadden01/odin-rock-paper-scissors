@@ -13,11 +13,6 @@ function getComputerChoice() {
     }
 }
 
-function getHumanChoice() {
-    let choice = prompt("Rock, paper, or scissors");
-    return choice.toLowerCase().trim();
-}
-
 function playbuttons() {
     let humanScore = 0;
     let computerScore = 0;
@@ -75,9 +70,9 @@ function playbuttons() {
     }
 
     let buttons = document.querySelector("#buttons");
-    let rockBtn =document.createElement("button");
-    let paperBtn =document.createElement("button");
-    let scissorsBtn =document.createElement("button");
+    let rockBtn = document.createElement("button");
+    let paperBtn = document.createElement("button");
+    let scissorsBtn = document.createElement("button");
     rockBtn.textContent = "Rock";
     paperBtn.textContent = "Paper";
     scissorsBtn.textContent = "Scissors";
@@ -101,20 +96,6 @@ function playbuttons() {
     scissorsBtn.addEventListener("click", () => {
         playRound("scissors", getComputerChoice())
     });
-    
-    /* for (let i = 0; i < 5; i++) {
-        humanChoice = getHumanChoice();
-        computerChoice = getComputerChoice();
-        playRound(humanChoice, computerChoice);
-    } */
-
-    /* if (humanScore > computerScore) {
-        console.log(`Congrats! You win ${humanScore} - ${computerScore}`);
-    } else if (humanScore < computerScore) {
-        console.log(`Too bad... You lose ${computerScore} - ${humanScore}`);
-    } else {
-        console.log(`Draw. The score was ${humanScore} - ${computerScore}`);
-    } */
 }
 
 playbuttons();
