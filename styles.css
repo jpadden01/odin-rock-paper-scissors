@@ -2,3 +2,56 @@ body, button {
   font-family: "Datatype", monospace;
   font-size: 18px;
 }
+
+h1 {
+    font-size: 24px;
+    text-decoration: underline;
+    text-align: center;
+}
+
+body {
+    background-color: beige;
+}
+
+#game {
+    max-width: 300px;
+    height: 350px;
+    
+    margin: 128px auto;
+    border: 5px solid black ;
+    border-radius: 5%;
+    padding: 32px;
+
+    background-color: cadetblue;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 24px;
+}
+
+#buttons {
+    display: flex;
+    gap: 8px;
+}
+button {
+    padding: 5px;
+
+    flex: 1;
+
+    background-color: gray;
+    color: white;
+
+    text-transform: uppercase;
+}
+
+#score {
+    display: flex;
+    justify-content: space-between;
+}
+#score-human {
+    color: darkblue;
+}
+#score-computer {
+    color: darkred;
+}
