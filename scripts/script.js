@@ -69,7 +69,7 @@ function playbuttons() {
         outcome.textContent = 'Draw.';
     }
 
-    let buttons = document.querySelector("#buttons");
+    let buttons = document.querySelector(".buttons");
     let rockBtn = document.createElement("button");
     let paperBtn = document.createElement("button");
     let scissorsBtn = document.createElement("button");
@@ -80,12 +80,12 @@ function playbuttons() {
     buttons.appendChild(paperBtn);
     buttons.appendChild(scissorsBtn);
 
-    let humanScoreSpan = document.querySelector("#score-human");
-    let computerScoreSpan = document.querySelector("#score-computer");
+    let humanScoreSpan = document.querySelector(".score-human");
+    let computerScoreSpan = document.querySelector(".score-computer");
     humanScoreSpan.textContent = `You: ${humanScore}`;
     computerScoreSpan.textContent = `Computer: ${computerScore}`;
 
-    let outcome = document.querySelector("#outcome");
+    let outcome = document.querySelector(".outcome-text");
 
     rockBtn.addEventListener("click", () => {
         playRound("rock", getComputerChoice())
